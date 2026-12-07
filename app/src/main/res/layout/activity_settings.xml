@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/btn"
+                android:paddingStart="12dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp"
+                android:text="返回"
+                android:textColor="@color/fg"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="设置"
+                android:textColor="@color/fg"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- 出行模式 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="出行模式"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="手动选定的模式优先于自动识别，算法参数随模式切换。"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <RadioGroup
+            android:id="@+id/rgMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/panel"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/rbAuto"
+                style="@style/Option"
+                android:text="自动识别 · 按速度进出高速档" />
+
+            <RadioButton
+                android:id="@+id/rbCar"
+                style="@style/Option"
+                android:text="汽车 · 6 s 窗口，零速修正生效" />
+
+            <RadioButton
+                android:id="@+id/rbTrain"
+                style="@style/Option"
+                android:text="普速火车 · 10 s 窗口，关零速修正" />
+
+            <RadioButton
+                android:id="@+id/rbHsr"
+                style="@style/Option"
+                android:text="高铁 · 12 s 窗口 + 沿航向投影" />
+
+            <RadioButton
+                android:id="@+id/rbFlight"
+                style="@style/Option"
+                android:text="飞机 · 弱信号保持速度，判丢 25 s" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvModeHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/muted"
+            android:textSize="10sp" />
+
+        <!-- 定位级别 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="定位级别（最高可用的精度）"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="降级链：卫星 → WiFi+基站 → 仅基站 → 系统缓存。越往下越省电，速度越粗略。"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <RadioGroup
+            android:id="@+id/rgLevel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/panel"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/rbLvlHigh"
+                style="@style/Option"
+                android:text="高精度 · 卫星优先，多普勒速度" />
+
+            <RadioButton
+                android:id="@+id/rbLvlStd"
+                style="@style/Option"
+                android:text="标准 · 卫星 + 网络，差精度时推粗略速度" />
+
+            <RadioButton
+                android:id="@+id/rbLvlPower"
+                style="@style/Option"
+                android:text="省电 · 不开卫星，WiFi/基站位移推速" />
+
+            <RadioButton
+                android:id="@+id/rbLvlCell"
+                style="@style/Option"
+                android:text="仅基站 · 只用蜂窝，最省电最粗" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvLevelHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/muted"
+            android:textSize="10sp" />
+
+        <!-- 记录 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="记录"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <Switch
+                android:id="@+id/swCsv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="记录 CSV（10 Hz 速度表）"
+                android:textColor="@color/fg"
+                android:textSize="13sp" />
+
+            <Switch
+                android:id="@+id/swProbe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="记录探针 JSONL（原始定位字段）"
+                android:textColor="@color/fg"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvProbePath"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/muted"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/btnShareProbe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/btn"
+            android:gravity="center"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:text="分享最新探针日志"
+            android:textColor="@color/fg"
+            android:textSize="12sp" />
+
+        <!-- 显示与提醒 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="显示与提醒"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/panel"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <Switch
+                android:id="@+id/swMph"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="用 mph 显示"
+                android:textColor="@color/fg"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="限速提醒"
+                    android:textColor="@color/fg"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etLimit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:hint="0 = 关闭"
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal"
+                    android:textColor="@color/fg"
+                    android:textColorHint="@color/muted"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="km/h"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 模拟 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="模拟测试（不用真机也能压测算法）"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+
+        <RadioGroup
+            android:id="@+id/rgSim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/panel"
+            android:padding="8dp">
+
+            <RadioButton
+                android:id="@+id/rbSimOff"
+                style="@style/Option"
+                android:text="关闭（用真实定位）" />
+
+            <RadioButton
+                android:id="@+id/rbSimHsr"
+                style="@style/Option"
+                android:text="高铁：0→350 km/h（含两段隧道）" />
+
+            <RadioButton
+                android:id="@+id/rbSimTrain"
+                style="@style/Option"
+                android:text="普速：0→120 km/h" />
+
+            <RadioButton
+                android:id="@+id/rbSimFlight"
+                style="@style/Option"
+                android:text="飞机：0→900 km/h（含 60 s 失星）" />
+
+            <RadioButton
+                android:id="@+id/rbSimTunnel"
+                style="@style/Option"
+                android:text="高铁 + 连续隧道（90–140 / 200–260 s）" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="模拟用合成轨迹喂速度量测，不使用真实定位；改完需重新开始测速生效。"
+            android:textColor="@color/muted"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="@color/muted"
+            android:textSize="10sp" />
+    </LinearLayout>
+</ScrollView>
